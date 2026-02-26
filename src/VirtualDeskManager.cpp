@@ -15,6 +15,36 @@ const std::shared_ptr<VirtualDesk>& VirtualDeskManager::activeVdesk() {
     return vdesksMap[m_activeDeskKey];
 }
 
+void VirtualDeskManager::deleteVDesk(std::string& arg) {
+    int vdeskId;
+    try {
+        vdeskId = std::stoi(arg);
+    } catch (std::exception const& ex) { vdeskId = getDeskIdFromName(arg); }
+
+    deleteVDesk(vdeskId);
+}
+
+// TODO:
+// Add the functionality to automatically move all the windows to the "previous" vdesk when a vdesk is deleted
+void VirtualDeskManager::deleteVDesk(int vdeskId) {
+    if (vdeskId == 1) return; // we don't want to delete the first vdesk
+    
+    // If the active vdesk is the one being deleted, we switch to the previous one
+    if (vdeskId == activeVdesk()->id) {
+        prevDesk(false);\
+    }
+
+    if (vdeskNamesMap.contains(vdeskId)) {
+        vdeskNamesMap.erase(vdeskId);
+    }
+
+    if (vdesksMap.contains(vdeskId)) {
+        vdesksMap.erase(vdeskId);
+    }
+
+    m_activeDeskKey = activeVdesk()->id;
+}
+
 void VirtualDeskManager::changeActiveDesk(std::string& arg, bool apply) {
     int vdeskId;
     try {

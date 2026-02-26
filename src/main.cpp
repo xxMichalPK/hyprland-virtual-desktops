@@ -72,6 +72,12 @@ SDispatchResult virtualDeskDispatch(std::string arg) {
     return SDispatchResult{};
 }
 
+// Add a dispatch that allows the deletion of a vdesk by its name or id
+SDispatchResult deleteVDeskDispatch(std::string arg) {
+    manager->deleteVDesk(arg);
+    return SDispatchResult{};
+}
+
 SDispatchResult goLastVDeskDispatch(std::string) {
     manager->lastVisitedDesk();
     return SDispatchResult{};
@@ -452,6 +458,7 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE handle) {
 
     // Dispatchers
     HyprlandAPI::addDispatcherV2(PHANDLE, VDESK_DISPATCH_STR, virtualDeskDispatch);
+    HyprlandAPI::addDispatcherV2(PHANDLE, DELETE_VDESK_DISPATCH_STR, deleteVDeskDispatch); // The new delete dispatcher
     HyprlandAPI::addDispatcherV2(PHANDLE, LASTDESK_DISPATCH_STR, goLastVDeskDispatch);
     HyprlandAPI::addDispatcherV2(PHANDLE, PREVDESK_DISPATCH_STR, goPrevDeskDispatch);
     HyprlandAPI::addDispatcherV2(PHANDLE, NEXTDESK_DISPATCH_STR, goNextVDeskDispatch);

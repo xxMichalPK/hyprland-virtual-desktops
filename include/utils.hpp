@@ -19,6 +19,8 @@ const std::string STICKY_RULES_KEYW = "stickyrule";
 
 const std::string VDESK_DISPATCH_STR = "vdesk";
 
+const std::string DELETE_VDESK_DISPATCH_STR = "deletevdesk";
+
 const std::string MOVETODESK_DISPATCH_STR     = "movetodesk";
 const std::string MOVETOLASTDESK_DISPATCH_STR = "movetolastdesk";
 const std::string MOVETOPREVDESK_DISPATCH_STR = "movetoprevdesk";

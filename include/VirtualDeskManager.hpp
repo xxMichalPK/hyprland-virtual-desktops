@@ -14,6 +14,8 @@ class VirtualDeskManager {
     std::unordered_map<int, std::string>                  vdeskNamesMap = {{1, "1"}};
     RememberLayoutConf                                    conf;
     const std::shared_ptr<VirtualDesk>&                   activeVdesk();
+    void                                                  deleteVDesk(std::string&);
+    void                                                  deleteVDesk(int);
     void                                                  changeActiveDesk(std::string&, bool);
     void                                                  changeActiveDesk(int, bool);
     void                                                  lastVisitedDesk();
